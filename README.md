@@ -1,0 +1,89 @@
+# CMSC 129 Lab 4 - Test Driven Development
+
+## Daily Money Counter Assistance (DMCA)
+
+DMCA is a simple single-resource CRUD web application expense tracker that allows users to record, view, update, and delete expenses. Each expense includes a title, amount, description, and date. The application uses a React frontend, an Express/Node.js backend, and an in-memory array as the data storage. The main focus of this project is applying Test-Driven Development through unit, integration, and system tests.
+
+---
+
+### Folder Structure
+
+```
+expense-tracker/
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+├── backend/
+├── frontend/
+│   └── src/
+├── tests/
+│   ├── integration/
+│   ├── system/
+│   └── unit/
+├── .gitignore
+├── jest.config.js
+├── package-lock.json
+├── package.json
+├── vite.config.js
+├── playwright.config.js
+└── README.md
+```
+
+---
+
+## User Stories
+
+- As a user, I want to record my expenses with title, amount, date and description so that I can keep track of them.
+
+- As a user, I want to view my expenses with hidden description so that I can track my spending without much visual clutter.
+
+- As a user, I want to edit and delete recorded expenses so that I rectify or remove incorrect recorded information.
+
+## Tech Stack
+
+- Frontend: React JS
+- Backend: Node.js and Express.js
+- Data Storage: In-memory array
+- Unit testing: Jest and React Testing Library
+- Integration Testing: Jest and Supertest
+- System / E2E Testing: Playwright
+- Deployment: Vercel
+- CI/CD Workflow: GitHub Actions
+
+## Testing strategy
+
+### Unit
+
+| Feature being tested                                                                | Specification                                           | Rationale                                                                                                                                    |
+| ----------------------------------------------------------------------------------- | ------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| The user should be able to input correct numerical values for amount.               | Amount accepted will be only positive numerical values. | An expense tracker only tracks expenses and not saving. This ensures that the user can only record valid values which minimizes user errors. |
+| The application should limit the amount of characters for the title of the expense. | Title string will be limited to 20 characters only.     | This ensures that the title will be short and succinct which makes the viewing of expenses uncluttered.                                      |
+| The amount should only accept proper monetary value in terms of centavos.           | The amount will be limited to 2 decimal places only.    | Money can only have 2 decimal places in counting centavos at maximum.                                                                        |
+
+### Integration
+
+| Feature being tested                                                    | Specification                                                                      | Rationale                                                                   |
+| ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| A new expense object is properly created using http requests.           | POST request should create a new object with proper values.                        | Correct data should be uploaded to the database using filters and checkers. |
+| Request an edit using an expense ID returns the correct expense object. | Edited values using an ID should be valid and submitted to the database via PUT.   | So that the correct expense object is modified properly.                    |
+| Complete expense record should be retrieved for displaying.             | All expenses inside the array database should be retrieved through the GET method. | This enables the user to see all of the recorded expenses.                  |
+
+### System
+
+| Feature being tested                                                                                                       | Specification                                                                                                                  | Rationale                                                |
+| -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------- |
+| As a user, I want to record my expenses with title, amount, date and description so that I can keep track of them.         | → Write expense information in the form <br>→ Click submit<br>→ Display the expense in the list.                               | This is to ensure that the expense is tracked properly.  |
+| As a user, I want to view my expenses with hidden description so that I can track my spending without much visual clutter. | → Navigate to homepage <br>→ Scroll down to find more expenses <br>→ Click an expense <br>→ Description should be displayed.   | This ensures that the list of expenses has less clutter. |
+| As a user, I want to edit and delete recorded expenses so that I rectify or remove incorrect recorded information.         | → Click edit on a specific expense <br>→ Edit the fields<br>→ Click save<br>→ The edited expense should be displayed properly. | This ensures that the expense is edited correctly.       |
+
+## Setup instructions
+
+Install dependencies
+
+Run instructions
+
+Vercel Link
+
+## Test Results
+
+Screenshots of tests for each level.
