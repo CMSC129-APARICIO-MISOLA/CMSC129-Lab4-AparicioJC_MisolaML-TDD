@@ -42,4 +42,28 @@ app.get("/expenses", (req, res) => {
     .json(expenses);
 });
 
+app.put("/expenses/:id", (req, res) => {
+  const id = Number(req.params.id);
+  const expenseIndex = expenses.findIndex((expense) => expense.id === id);
+
+  if (expenseIndex === -1) {
+    return res.status(404).json({ error: "Expense not found" });
+  }
+
+  if (!isValidExpense(req.body)) {
+    return res.status(400).json({ error: "Invalid expense data" });
+  }
+
+  const updatedExpense = {
+    ...expenses[expenseIndex],
+    title: req.body.title,
+    amount: req.body.amount,
+    date: req.body.date,
+    description: req.body.description,
+  };
+
+  expenses[expenseIndex] = updatedExpense;
+  return res.status(200).json(updatedExpense);
+});
+
 module.exports = app;

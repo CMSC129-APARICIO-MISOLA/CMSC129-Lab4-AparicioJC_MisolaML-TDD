@@ -25,5 +25,5 @@ jobs:
       - run: npx playwright install --with-deps
       - run: npm run test:unit
       - run: npm run test:integration
-      # - run: npm run test:system
-      # - run: npm test
+      - run: npm run test:system
+      - run: npm test
