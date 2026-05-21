@@ -89,9 +89,10 @@ Vercel Link
 ![Unit test Screenshot](images/unit_test.png)
 
 ### Integration
-![Unit test Screenshot](images/integration_test.jpg)
+![Integration test Screenshot](images/integration_test.jpg)
 
 ### System
+![System test Screenshot](images/system_test.jpg)
 
 ## CI/CD Setup
 ### Unit Test
@@ -109,3 +110,6 @@ Passing tests <br>
 ![Integration test in CI Pipeline - Pass](images/integration_test_ci_pass.png)
 
 ### System
+
+### Reflection
+The most difficult part of writing tests before code was thinking about the **expected behavior before seeing the implementation**. It was tempting to build the route or UI first, but the TDD process forced me to define what correct behavior should look like through tests. Writing tests first changed the way I designed the code because I had to separate the **logic from the API and UI**. For example, amount and title validation became separate functions so they could be tested directly with unit tests. The integration tests also helped me design clearer API behavior, such as returning **201** when an expense is created and **200** when expenses are retrieved. Overall, TDD made the project more structured because each feature had to be proven by a failing test first, then implemented with only enough code to pass.
