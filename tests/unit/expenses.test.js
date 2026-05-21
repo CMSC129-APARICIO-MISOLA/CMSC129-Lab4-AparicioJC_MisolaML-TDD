@@ -4,19 +4,19 @@ const { validateAmount, validateTitle } = require("../../frontend/src/expenses")
 describe("validateAmount()", () => {
   describe("Validate numerical input", () => {
     test("accepts a positive integer", () => {
-      expect(validateNumber(100)).toBe(true);
+      expect(validateAmount(100)).toBe(true);
     });
 
     test("rejects zero", () => {
-      expect(validateNumber(0)).toBe(false);
+      expect(validateAmount(0)).toBe(false);
     });
 
     test("rejects a negative integer", () => {
-      expect(validateNumber(-50)).toBe(false);
+      expect(validateAmount(-50)).toBe(false);
     });
 
     test("rejects a numeric string", () => {
-      expect(validateNumber("100")).toBe(false);
+      expect(validateAmount("100")).toBe(false);
     });
   });
 
