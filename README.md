@@ -85,5 +85,21 @@ Run instructions
 Vercel Link
 
 ## Test Results
-### Unit Test
+### Unit Test <br>
 ![Unit test Screenshot](images\unit_test.png)
+
+### Integration
+
+### System
+
+## CI/CD Setup
+### Unit Test
+Failing tests <br>
+![Unit test in CI Pipeline - Fail](images\unit_test_ci_fail.png)
+
+Passing tests <br>
+![Unit test in CI Pipeline - Pass](images\unit_test_ci_pass.png)
+
+### Integration
+
+### System
