@@ -86,20 +86,26 @@ Vercel Link
 
 ## Test Results
 ### Unit Test <br>
-![Unit test Screenshot](images\unit_test.png)
+![Unit test Screenshot](images/unit_test.png)
 
 ### Integration
+![Unit test Screenshot](images/integration_test.jpg)
 
 ### System
 
 ## CI/CD Setup
 ### Unit Test
 Failing tests <br>
-![Unit test in CI Pipeline - Fail](images\unit_test_ci_fail.png)
+![Unit test in CI Pipeline - Fail](images/unit_test_ci_fail.png)
 
 Passing tests <br>
-![Unit test in CI Pipeline - Pass](images\unit_test_ci_pass.png)
+![Unit test in CI Pipeline - Pass](images/unit_test_ci_pass.png)
 
 ### Integration
+Failing tests <br>
+![Integration test in CI Pipeline - Fail](images/integration_test_ci_fail.png)
+
+Passing tests <br>
+![Integration test in CI Pipeline - Pass](images/integration_test_ci_pass.png)
 
 ### System
