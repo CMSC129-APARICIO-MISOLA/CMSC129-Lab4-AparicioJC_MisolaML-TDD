@@ -1,28 +1,18 @@
 function validateAmount(amount) {
-    if (typeof amount !== "number" || isNaN(amount)){
+    if (typeof amount !== "number" || isNaN(amount) || amount <= 0) {
         return false;
-    } 
-
-    if (amount <= 0){
-        return false;
-    } 
+    }
 
     const decimalPart = amount.toString().split(".")[1];
-    if (decimalPart && decimalPart.length > 2){
-        return false;
-    } 
-    return true;
+    return !decimalPart || decimalPart.length <= 2;
 }
 
 function validateTitle(title) {
-    if (typeof title !== "string"){
+    if (typeof title !== "string") {
         return false;
-    } 
+    }
 
-    if (title.length === 0 || title.length > 20){
-        return false;
-    } 
-    return true;
+    return title.length > 0 && title.length <= 20;
 }
 
 module.exports = { validateAmount, validateTitle };
