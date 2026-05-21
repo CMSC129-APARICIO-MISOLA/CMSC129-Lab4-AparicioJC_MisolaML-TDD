@@ -21,6 +21,20 @@ function createExpense({ title, amount, date, description }) {
   };
 }
 
+function findExpenseIndexById(id) {
+  return expenses.findIndex((expense) => expense.id === Number(id));
+}
+
+function updateExpense(existingExpense, { title, amount, date, description }) {
+  return {
+    ...existingExpense,
+    title,
+    amount,
+    date,
+    description,
+  };
+}
+
 app.post("/expenses", (req, res) => {
   if (!isValidExpense(req.body)) {
     return res
@@ -43,8 +57,7 @@ app.get("/expenses", (req, res) => {
 });
 
 app.put("/expenses/:id", (req, res) => {
-  const id = Number(req.params.id);
-  const expenseIndex = expenses.findIndex((expense) => expense.id === id);
+  const expenseIndex = findExpenseIndexById(req.params.id);
 
   if (expenseIndex === -1) {
     return res.status(404).json({ error: "Expense not found" });
@@ -54,13 +67,7 @@ app.put("/expenses/:id", (req, res) => {
     return res.status(400).json({ error: "Invalid expense data" });
   }
 
-  const updatedExpense = {
-    ...expenses[expenseIndex],
-    title: req.body.title,
-    amount: req.body.amount,
-    date: req.body.date,
-    description: req.body.description,
-  };
+  const updatedExpense = updateExpense(expenses[expenseIndex], req.body);
 
   expenses[expenseIndex] = updatedExpense;
   return res.status(200).json(updatedExpense);

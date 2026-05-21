@@ -1,4 +1,9 @@
 import { useEffect, useState } from "react";
+import {
+  createExpense,
+  fetchExpenses,
+  updateExpense,
+} from "./expense-api";
 
 export default function ExpenseTracker() {
   const [expenses, setExpenses] = useState([]);
@@ -18,9 +23,7 @@ export default function ExpenseTracker() {
   });
 
   useEffect(() => {
-    fetch("/expenses")
-      .then((res) => res.json())
-      .then(setExpenses);
+    fetchExpenses().then(setExpenses);
   }, []);
 
   function handleFormChange(event) {
@@ -28,20 +31,10 @@ export default function ExpenseTracker() {
   }
 
   async function handleSubmit() {
-    const res = await fetch("/expenses", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        title: form.title,
-        amount: Number(form.amount),
-        date: form.date,
-        description: form.description,
-      }),
-    });
+    const created = await createExpense(form);
 
-    if (!res.ok) return;
+    if (!created) return;
 
-    const created = await res.json();
     setExpenses([...expenses, created]);
     setForm({ title: "", amount: "", date: "", description: "" });
   }
@@ -57,20 +50,10 @@ export default function ExpenseTracker() {
   }
 
   async function handleEditSave() {
-    const res = await fetch(`/expenses/${editingId}`, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        title: editForm.title,
-        amount: Number(editForm.amount),
-        date: editForm.date,
-        description: editForm.description,
-      }),
-    });
+    const updated = await updateExpense(editingId, editForm);
 
-    if (!res.ok) return;
+    if (!updated) return;
 
-    const updated = await res.json();
     setExpenses(expenses.map((expense) => (
       expense.id === editingId ? updated : expense
     )));
