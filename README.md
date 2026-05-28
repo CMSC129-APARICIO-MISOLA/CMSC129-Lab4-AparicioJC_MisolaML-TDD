@@ -4,6 +4,8 @@
 
 DMCA is a simple single-resource CRUD web application expense tracker that allows users to record, view, update, and delete expenses. Each expense includes a title, amount, description, and date. The application uses a React frontend, an Express/Node.js backend, and an in-memory array as the data storage. The main focus of this project is applying Test-Driven Development through unit, integration, and system tests.
 
+Check it out: [Click me to open DMCA](https://lab4tdd.vercel.app/)
+
 ---
 
 ### Folder Structure
@@ -95,6 +97,10 @@ Vercel Link
 ![System test Screenshot](images/system_test.jpg)
 
 ## CI/CD Setup
+How does it work?
+
+The workflow that uses GitHub Actions will be triggered every time a push or a pull request is done on the main branch as specified by the "on" part of the workflow file.
+
 ### Unit Test
 Failing tests <br>
 ![Unit test in CI Pipeline - Fail](images/unit_test_ci_fail.png)
