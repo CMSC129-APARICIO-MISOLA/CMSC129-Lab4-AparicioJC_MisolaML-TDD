@@ -1,3 +1,9 @@
+const API_BASE_URL = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
+
+function apiUrl(path) {
+  return `${API_BASE_URL}${path}`;
+}
+
 function toExpensePayload(expense) {
   return {
     title: expense.title,
@@ -13,13 +19,13 @@ async function parseSuccessfulJson(response) {
 }
 
 export async function fetchExpenses() {
-  const response = await fetch("/expenses");
+  const response = await fetch(apiUrl("/expenses"));
   if (!response.ok) return [];
   return response.json();
 }
 
 export async function createExpense(expense) {
-  const response = await fetch("/expenses", {
+  const response = await fetch(apiUrl("/expenses"), {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(toExpensePayload(expense)),
@@ -29,7 +35,7 @@ export async function createExpense(expense) {
 }
 
 export async function updateExpense(id, expense) {
-  const response = await fetch(`/expenses/${id}`, {
+  const response = await fetch(apiUrl(`/expenses/${id}`), {
     method: "PUT",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(toExpensePayload(expense)),

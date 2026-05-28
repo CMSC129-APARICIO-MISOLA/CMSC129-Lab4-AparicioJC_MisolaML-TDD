@@ -3,23 +3,10 @@
   "framework": "vite",
   "buildCommand": "node ./node_modules/vite/bin/vite.js build",
   "outputDirectory": "frontend/dist",
-  "routes": [
+  "rewrites": [
     {
-      "src": "/expenses/(.*)",
-      "dest": "${BACKEND_URL}/expenses/$1",
-      "env": ["BACKEND_URL"]
-    },
-    {
-      "src": "/expenses",
-      "dest": "${BACKEND_URL}/expenses",
-      "env": ["BACKEND_URL"]
-    },
-    {
-      "handle": "filesystem"
-    },
-    {
-      "src": "/(.*)",
-      "dest": "/index.html"
+      "source": "/(.*)",
+      "destination": "/index.html"
     }
   ]
 }
