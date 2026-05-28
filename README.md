@@ -116,6 +116,12 @@ Passing tests <br>
 ![Integration test in CI Pipeline - Pass](images/integration_test_ci_pass.png)
 
 ### System
+Failing Tests <br>
+<img width="1438" height="211" alt="image" src="https://github.com/user-attachments/assets/9a475be3-8b13-4a83-a6f3-7c266b75c00c" />
+
+Passing tests <br>
+<img width="606" height="317" alt="image" src="https://github.com/user-attachments/assets/1b2cf4b6-a0f6-4e80-83f2-804180697f05" />
+
 
 ### Reflection
 The most difficult part of writing tests before code was thinking about the **expected behavior before seeing the implementation**. It was tempting to build the route or UI first, but the TDD process forced me to define what correct behavior should look like through tests. Writing tests first changed the way I designed the code because I had to separate the **logic from the API and UI**. For example, amount and title validation became separate functions so they could be tested directly with unit tests. The integration tests also helped me design clearer API behavior, such as returning **201** when an expense is created and **200** when expenses are retrieved. Overall, TDD made the project more structured because each feature had to be proven by a failing test first, then implemented with only enough code to pass.
