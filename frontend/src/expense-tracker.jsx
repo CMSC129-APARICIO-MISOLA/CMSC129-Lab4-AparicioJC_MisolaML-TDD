@@ -35,7 +35,7 @@ export default function ExpenseTracker() {
 
     if (!created) return;
 
-    setExpenses([...expenses, created]);
+    setExpenses((prev) => [...prev, created]);
     setForm({ title: "", amount: "", date: "", description: "" });
   }
 
